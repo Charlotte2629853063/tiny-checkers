@@ -15,6 +15,18 @@ https://make.fun/bounty/tiny-checkers-01-run-20261201
 - `main.py` is the whole engine, packed with the official
   `makefun compress` stub so the committed file stays under 4,096 bytes.
 
+Current version (v18e, 2026-12-06):
+
+- Mid-range node budgets per move (20k-54k by piece count) with a
+  whole-game node pool that scales the budget down late, keeping
+  every trial inside the time limit on slower hardware.
+- Local three-instance grade against the house ladder: mean Elo
+  1226 (trials 1249 / 1226 / 1203), all replays byte-identical,
+  live time 250-281 s per instance.
+- Chosen over a higher-budget variant whose live time crossed
+  300 s in two of three trials: determinism headroom beats a
+  small mean-Elo gain when a timeout voids the entry.
+
 Grade locally with the competition kit:
 
     makefun grade-local --kit . --bot <this repo> --driver process
