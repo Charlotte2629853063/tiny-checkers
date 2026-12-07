@@ -15,17 +15,20 @@ https://make.fun/bounty/tiny-checkers-01-run-20261201
 - `main.py` is the whole engine, packed with the official
   `makefun compress` stub so the committed file stays under 4,096 bytes.
 
-Current version (v18e, 2026-12-06):
+Current version (v21, 2026-12-07):
 
-- Mid-range node budgets per move (20k-54k by piece count) with a
-  whole-game node pool that scales the budget down late, keeping
-  every trial inside the time limit on slower hardware.
+- Speed pass over v18e: bitmask passed-man detection in one scan,
+  precomputed jump and piece-square tables, integer transposition
+  keys. Measured 1.21x nodes/sec on 300 positions at equal budget,
+  so per-move budgets rose about 15% (23k-62k by piece count) at
+  the same whole-game node pool and the same time headroom.
 - Local three-instance grade against the house ladder: mean Elo
-  1226 (trials 1249 / 1226 / 1203), all replays byte-identical,
-  live time 250-281 s per instance.
-- Chosen over a higher-budget variant whose live time crossed
-  300 s in two of three trials: determinism headroom beats a
-  small mean-Elo gain when a timeout voids the entry.
+  1293 (trials 1250 / 1333 / 1295), all replays byte-identical,
+  live time 242-280 s per instance, no timeouts.
+- Server practice score for the previous version (v18e) was 1216;
+  v21's trial-0 (the instance the server grades) scored 1250
+  locally. Determinism headroom still beats a higher-variance
+  budget gamble: a timeout voids the entry.
 
 Grade locally with the competition kit:
 
